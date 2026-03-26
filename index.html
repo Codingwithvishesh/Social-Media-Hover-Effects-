@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NEO EFFECTS | Social Media Hover Revolution by Vishesh</title>
+    <!-- Google Fonts for modern typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome 6 (free CDN, more icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0c12 0%, #10131c 100%);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* GLOWING SECTION TITLES */
+        .section-title {
+            text-align: center;
+            padding: 40px 20px 20px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFFFFF, #B0B3D0, #7F8CFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff4d6d, #3b82f6, #10b981);
+            border-radius: 4px;
+        }
+
+        /* container spacing */
+        .container-block {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* ---------- 1. NEO-CARD 3D DIMENSION (Upgraded Flip Card) ---------- */
+        .neo-flip-section {
+            background: radial-gradient(circle at 20% 30%, #141824, #07090f);
+            border-radius: 60px;
+            margin: 40px 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            padding: 30px 10px;
+        }
+
+        .flip-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+            perspective: 1200px;
+        }
+
+        .flip-card {
+            width: 180px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            border-radius: 28px;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .flip-card:hover {
+            transform: rotateY(180deg) scale(1.02);
+        }
+
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .flip-front {
+            background: linear-gradient(145deg, #1e2538, #11161f);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4), 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .flip-front i {
+            font-size: 64px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        }
+
+        .flip-front span {
+            font-size: 18px;
+            letter-spacing: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+        }
+
+        .flip-back {
+            background: radial-gradient(circle at 70% 20%, #2a2f44, #0b0e16);
+            transform: rotateY(180deg);
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .flip-back i {
+            font-size: 48px;
+            opacity: 0.8;
+        }
+
+        /* individual brand colors for back glow */
+        .flip-card[data-brand="fb"] .flip-back {
+            background: radial-gradient(circle at 70% 20%, #3b5998, #1f2a4e);
+        }
+
+        .flip-card[data-brand="tw"] .flip-back {
+            background: radial-gradient(circle at 70% 20%, #1da1f2, #0c5d8e);
+        }
+
+        .flip-card[data-brand="ig"] .flip-back {
+            background: radial-gradient(circle at 70% 20%, #e1306c, #8a2f5a);
+        }
+
+        .flip-card[data-brand="yt"] .flip-back {
+            background: radial-gradient(circle at 70% 20%, #ff0000, #9b2c1d);
+        }
+
+        /* ---------- 2. HYPER BURST FEED (Upgraded Feed In) ---------- */
+        .hyper-burst {
+            background: linear-gradient(120deg, #0a0c1a, #12162c);
+            border-radius: 60px;
+            margin: 40px 20px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .burst-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .burst-item {
+            width: 160px;
+            height: 160px;
+            list-style: none;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 58px;
+            position: relative;
+            transition: 0.4s ease-out;
+            cursor: pointer;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            color: #1f2937;
+        }
+
+        .burst-item i {
+            transition: 0.3s;
+        }
+
+        .burst-item::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 70, 100, 0.9), rgba(255, 40, 80, 0.8));
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.35s cubic-bezier(0.34, 1.2, 0.64, 1);
+            z-index: -1;
+            box-shadow: 0 0 20px rgba(255, 50, 80, 0.8);
+        }
+
+        .burst-item:hover::before {
+            transform: scale(1.1);
+        }
+
+        .burst-item:hover {
+            transform: translateY(-12px) scale(1.05);
+            color: white;
+            box-shadow: 0 25px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        .burst-item:hover i {
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+            animation: pulseIcon 0.4s ease;
+        }
+
+        @keyframes pulseIcon {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* brand-specific burst color */
+        .burst-item[data-color="fb"]:before {
+            background: radial-gradient(circle, #3b5998, #1e3a6f);
+        }
+
+        .burst-item[data-color="tw"]:before {
+            background: radial-gradient(circle, #1da1f2, #0e71b0);
+        }
+
+        .burst-item[data-color="ig"]:before {
+            background: radial-gradient(circle, #e4405f, #c13584);
+        }
+
+        /* ---------- 3. CHROMA SLIDE (Two-Colored Extreme) ---------- */
+        .chroma-slide {
+            background: linear-gradient(135deg, #13161f, #191e2c);
+            border-radius: 60px;
+            margin: 40px 20px;
+            padding: 40px 20px;
+        }
+
+        .slide-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .slide-item {
+            width: 160px;
+            height: 160px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 58px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            color: #111;
+        }
+
+        .slide-item i {
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            z-index: 2;
+        }
+
+        .slide-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            transition: all 0.5s ease-out;
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .slide-item:hover:before {
+            left: 0;
+        }
+
+        .slide-item:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.25);
+            top: 0;
+            right: -100%;
+            transform: skewX(-15deg);
+            transition: 0.6s ease;
+            z-index: 0;
+        }
+
+        .slide-item:hover:after {
+            right: 60%;
+        }
+
+        .slide-item:hover i {
+            transform: scale(1.1);
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-item[data-brand="fb"]:before {
+            background: #3b5998;
+        }
+
+        .slide-item[data-brand="tw"]:before {
+            background: #1da1f2;
+        }
+
+        .slide-item[data-brand="ig"]:before {
+            background: radial-gradient(circle at 30% 30%, #fccc63, #e4405f);
+        }
+
+        /* ---------- 4. DIAGONAL SHATTER (Half-Colored Evolution) ---------- */
+        .diagonal-shatter {
+            background: radial-gradient(ellipse at 30% 40%, #0a0e1a, #03050a);
+            border-radius: 60px;
+            margin: 40px 20px;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shatter-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .shatter-item {
+            width: 160px;
+            height: 160px;
+            background: #f5f5ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 58px;
+            position: relative;
+            cursor: pointer;
+            transform: rotate(12deg);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .shatter-item i {
+            transform: rotate(-12deg);
+            transition: 0.4s;
+            color: #1f1f2e;
+        }
+
+        .shatter-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: #3b5998;
+            transition: 0.4s ease;
+            z-index: -1;
+        }
+
+        .shatter-item:after {
+            content: '';
+            position: absolute;
+            bottom: -100%;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: #dd4b39;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: -2;
+            opacity: 0.95;
+        }
+
+        .shatter-item:hover {
+            transform: rotate(0deg) scale(1.05);
+            border-radius: 36% 64% 70% 30% / 44% 42% 58% 56%;
+        }
+
+        .shatter-item:hover i {
+            transform: rotate(0deg) scale(1.1);
+            color: white;
+            text-shadow: 0 0 8px white;
+        }
+
+        .shatter-item:hover:after {
+            bottom: 0;
+        }
+
+        .shatter-item[data-brand="fb"]:before {
+            background: #3b5998;
+        }
+
+        .shatter-item[data-brand="tw"]:before {
+            background: #1da1f2;
+        }
+
+        .shatter-item[data-brand="ig"]:before {
+            background: #e1306c;
+        }
+
+        .shatter-item[data-brand="fb"]:after {
+            background: #2d4373;
+        }
+
+        .shatter-item[data-brand="tw"]:after {
+            background: #0c7abf;
+        }
+
+        .shatter-item[data-brand="ig"]:after {
+            background: #c13584;
+        }
+
+        /* ---------- FOOTER with signature & love ---------- */
+        .epic-footer {
+            margin-top: 80px;
+            background: linear-gradient(90deg, #020617, #0a0f1f);
+            backdrop-filter: blur(4px);
+            padding: 35px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Inter', monospace;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .signature {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #FFDEE9, #B5FFFC);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .signature i {
+            font-size: 2rem;
+            background: none;
+            -webkit-background-clip: unset;
+            color: #ff6b8b;
+        }
+
+        .love-text {
+            font-size: 1.2rem;
+            color: #b9c3e6;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        .heartbeat {
+            animation: heartBeat 1.4s infinite ease;
+            display: inline-block;
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.2);
+            }
+
+            40% {
+                transform: scale(1.1);
+            }
+        }
+
+        .copyright {
+            color: #6c7293;
+            margin-top: 18px;
+            font-size: 0.85rem;
+        }
+
+        /* responsive */
+        @media (max-width: 720px) {
+
+            .flip-card,
+            .burst-item,
+            .slide-item,
+            .shatter-item {
+                width: 130px;
+                height: 130px;
+            }
+
+            .flip-front i,
+            .burst-item i,
+            .slide-item i,
+            .shatter-item i {
+                font-size: 44px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* floating spark effect (micro-interaction) */
+        .glow-text {
+            transition: 0.2s;
+        }
+
+        .burst-item,
+        .slide-item,
+        .shatter-item {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NEO FLIP CARD : ULTIMATE 3D SOCIAL FLIP -->
+    <div class="neo-flip-section">
+        <h2 class="section-title">✦ DIMENSIONAL FLIP ✦</h2>
+        <div class="flip-container">
+            <div class="flip-card" data-brand="fb">
+                <div class="flip-front">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>FACEBOOK</span>
+                </div>
+                <div class="flip-back">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>CONNECT</span>
+                </div>
+            </div>
+            <div class="flip-card" data-brand="tw">
+                <div class="flip-front">
+                    <i class="fab fa-twitter"></i>
+                    <span>TWITTER</span>
+                </div>
+                <div class="flip-back">
+                    <i class="fab fa-twitter"></i>
+                    <span>X</span>
+                </div>
+            </div>
+            <div class="flip-card" data-brand="ig">
+                <div class="flip-front">
+                    <i class="fab fa-instagram"></i>
+                    <span>INSTA</span>
+                </div>
+                <div class="flip-back">
+                    <i class="fab fa-instagram"></i>
+                    <span>VISUAL</span>
+                </div>
+            </div>
+            <div class="flip-card" data-brand="yt">
+                <div class="flip-front">
+                    <i class="fab fa-youtube"></i>
+                    <span>YOUTUBE</span>
+                </div>
+                <div class="flip-back">
+                    <i class="fab fa-youtube"></i>
+                    <span>SUBSCRIBE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HYPER BURST FEED: RADIAL EXPLOSION ON HOVER -->
+    <div class="hyper-burst">
+        <h2 class="section-title">⚡ HYPER BURST ⚡</h2>
+        <div class="burst-grid">
+            <div class="burst-item" data-color="fb">
+                <i class="fab fa-facebook-f"></i>
+            </div>
+            <div class="burst-item" data-color="tw">
+                <i class="fab fa-twitter"></i>
+            </div>
+            <div class="burst-item" data-color="ig">
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHROMA SLIDE: 2-TONE SLIDING EFFECT + SHINE -->
+    <div class="chroma-slide">
+        <h2 class="section-title">🎨 CHROMA SLIDE</h2>
+        <div class="slide-list">
+            <div class="slide-item" data-brand="fb">
+                <i class="fab fa-facebook-f"></i>
+            </div>
+            <div class="slide-item" data-brand="tw">
+                <i class="fab fa-twitter"></i>
+            </div>
+            <div class="slide-item" data-brand="ig">
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAGONAL SHATTER: HALF-COLOR EVOLVED + MORPHING SHAPE -->
+    <div class="diagonal-shatter">
+        <h2 class="section-title">💥 DIAGONAL SHATTER</h2>
+        <div class="shatter-list">
+            <div class="shatter-item" data-brand="fb">
+                <i class="fab fa-facebook-f"></i>
+            </div>
+            <div class="shatter-item" data-brand="tw">
+                <i class="fab fa-twitter"></i>
+            </div>
+            <div class="shatter-item" data-brand="ig">
+                <i class="fab fa-instagram"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- EPIC FOOTER WITH PERSONAL SIGNATURE & MADEWITH LOVE -->
+    <footer class="epic-footer">
+        <div class="footer-content">
+            <div class="signature">
+                <i class="fas fa-code"></i>
+                <span>codingwithvishesh</span>
+                <i class="fas fa-heart heartbeat" style="color:#ff4d6d;"></i>
+            </div>
+            <div class="love-text">
+                Made with <i class="fas fa-mug-hot"></i> + <i class="fas fa-crown"></i> • next‑gen hover alchemy
+            </div>
+            <div class="copyright">
+                © 2025 • pure CSS sorcery • 3D flips • burst effects • dynamic gradients
+            </div>
+        </div>
+    </footer>
+
+    <!-- optional small interactive dynamic: add micro ripple effect for fun (just a small script for extra uniqueness, but pure css is main) -->
+    <script>
+        // small interactive ripple effect on icons to elevate the experience (but all core effects remain css based)
+        const interactiveItems = document.querySelectorAll('.burst-item, .slide-item, .shatter-item, .flip-card');
+        interactiveItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                // just fun subtle console greetings, no intrusive, but maintains uniqueness
+                const brand = item.getAttribute('data-brand') || item.getAttribute('data-color') || 'social';
+                console.log(`✨ Vishesh's Hover Effect — engaging with ${brand} ✨`);
+                // optional micro animation pop (just playful)
+                item.style.transform = item.style.transform.includes('scale') ? '' : 'scale(0.98)';
+                setTimeout(() => {
+                    if (item.classList.contains('flip-card')) return;
+                    item.style.transform = '';
+                }, 120);
+            });
+        });
+        // also hover titles for modern tooltips effect
+        const allIcons = document.querySelectorAll('.flip-front span, .flip-back span, .burst-item, .slide-item, .shatter-item');
+        allIcons.forEach(el => {
+            if (el.classList && el.classList.contains('burst-item')) {
+                el.setAttribute('title', 'Hover to unleash burst');
+            } else if (el.classList && el.classList.contains('slide-item')) {
+                el.setAttribute('title', 'Chromatic slide effect');
+            } else if (el.classList && el.classList.contains('shatter-item')) {
+                el.setAttribute('title', 'Shatter morph hover');
+            }
+        });
+        // additional mouse move glow effect on flib container? just small dynamic for uniqueness
+        const neoSection = document.querySelector('.neo-flip-section');
+        if (neoSection) {
+            neoSection.addEventListener('mousemove', (e) => {
+                const rect = neoSection.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                neoSection.style.background = `radial-gradient(circle at ${x}% ${y}%, #1b212f, #070a12)`;
+            });
+            neoSection.addEventListener('mouseleave', () => {
+                neoSection.style.background = 'radial-gradient(circle at 20% 30%, #141824, #07090f)';
+            });
+        }
+    </script>
+</body>
+
+</html>
